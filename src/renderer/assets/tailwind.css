@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+/* === Your design system (Tailwind v4 @theme) === */
+@theme {
+  /* Colors */
+  --color-stripe: #635BFF;
+  --color-stripe-light: #9C98FF;
+  --color-stripe-dark: #2F2C75;
+  --color-stripe-surface: #F6F9FC;
+  --color-stripe-surface-strong: #E3E8EE;
+  --color-stripe-ink: #0A2540;
+  --color-stripe-accent: #00C4FF;
+  --color-stripe-success: #0FBF6F;
+  --color-stripe-caution: #FFB155;
+  --color-stripe-danger: #F76754;
+
+  /* Neutral scale */
+  --color-neutral-50:  #F8FAFD;
+  --color-neutral-100: #EEF2F6;
+  --color-neutral-200: #E3E8EE;
+  --color-neutral-300: #CBD5DF;
+  --color-neutral-400: #94A3B8;
+  --color-neutral-500: #64748B;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1E293B;
+  --color-neutral-900: #0B1120;
+
+  /* Fonts */
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radius */
+  --radius-2xl: 1.25rem;
+  --radius-3xl: 1.75rem;
+
+  /* Shadows */
+  --shadow-card: 0 20px 50px -20px rgba(10, 37, 64, 0.35);
+  --shadow-floating-btn: 0 15px 35px -10px rgba(0, 196, 255, 0.45);
+
+  /* Spacing (usable as p-18, mt-22, etc.) */
+  --spacing-18: 4.5rem;
+  --spacing-22: 5.5rem;
+
+  /* Max widths (usable as max-w-content-lg, etc.) */
+  --max-w-content-sm: 28rem;
+  --max-w-content-md: 42rem;
+  --max-w-content-lg: 64rem;
+
+  /* Easing */
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* (Optional) Global font defaults */
+:root {
+  font-family: var(--font-sans);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  body {
+    @apply min-h-screen bg-stripe-surface text-neutral-900 antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-semibold text-neutral-900 tracking-tight;
+  }
+
+  p {
+    @apply text-neutral-600;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-semibold tracking-tight transition-transform transition-colors duration-200 ease-brand focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2;
+  }
+
+  .btn-primary {
+    @apply bg-stripe-ink text-white shadow-floating-btn hover:-translate-y-0.5 hover:bg-stripe-dark focus-visible:ring-stripe-accent;
+  }
+
+  .btn-secondary {
+    @apply border border-neutral-200 bg-white text-stripe-ink shadow-sm hover:-translate-y-0.5 hover:border-neutral-300 hover:bg-neutral-50 focus-visible:ring-neutral-200;
+  }
+
+  .card {
+    @apply rounded-3xl bg-white p-8 shadow-card ring-1 ring-black/5;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1 rounded-full border border-stripe-light bg-stripe-surface px-3 py-1 text-xs font-medium uppercase tracking-wider text-stripe-ink;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-neutral-200 bg-white px-4 py-2 text-sm text-neutral-800 shadow-sm transition-colors duration-200 ease-brand placeholder:text-neutral-400 focus:border-stripe-accent focus:outline-none focus:ring-2 focus:ring-stripe-accent/40;
+  }
+}
+
+@layer utilities {
+  .bg-stripe-gradient {
+    background-image: linear-gradient(135deg, #635bff 0%, #00c4ff 100%);
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .elevate {
+    @apply shadow-card transition-transform duration-300 ease-brand hover:-translate-y-1 hover:shadow-2xl;
+  }
+
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+}
